@@ -1,0 +1,4 @@
+# not for the public website
+preview/
+site.plan.json
+.env*

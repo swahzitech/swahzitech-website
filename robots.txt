@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# When the website has an address, add: Sitemap: https://<address>/sitemap.xml
