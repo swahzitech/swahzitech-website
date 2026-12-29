@@ -13,10 +13,13 @@ $("#year").textContent = new Date().getFullYear();
 
 // menu on phones
 const menuBtn = $(".menu-btn"), menu = $("#menu");
-const openMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); menuBtn.textContent = on ? "Close" : "Menu"; };
+const openMenu = on => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); menuBtn.setAttribute("aria-label", on ? "Close menu" : "Menu"); };
 menuBtn.addEventListener("click", () => openMenu(!menu.classList.contains("open")));
 menu.addEventListener("click", e => e.target.closest("a") && openMenu(false));
 addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("open")) { openMenu(false); menuBtn.focus(); } });
+
+// phones: the small button in the top bar appears when the big one has scrolled away
+if ($(".acts")) new IntersectionObserver(([e]) => $(".top-btn").classList.toggle("wait", e.isIntersecting), { rootMargin: "-72px 0px 0px" }).observe($(".acts"));
 
 // 1. hero: the sketch is a copy of the finished scene, drawn in pencil and torn along --x
 if ($(".stage")) {
