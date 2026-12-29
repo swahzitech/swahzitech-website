@@ -2,3 +2,5 @@
 preview/
 site.plan.json
 .env*
+.wrangler/
+node_modules/

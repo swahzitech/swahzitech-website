@@ -1,0 +1,11 @@
+# files that must not be on the public website
+.git
+.git/**
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+node_modules
+wrangler.jsonc
+preview
+site.plan.json
