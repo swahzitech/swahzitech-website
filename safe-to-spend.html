@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safe to Spend: a free tool for uneven income | SwahziTech</title>
+<meta name="description" content="Type the money that has arrived and what it must cover. See what is safe to spend before your next payment. Free, private, no sign-up.">
+<meta name="robots" content="noindex"><!-- testing: remove this line on launch day so Google can find the site -->
+<meta name="theme-color" content="#ECECEC">
+<link rel="icon" href="img/swahzitech-bean-coffee-on-khaki.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/safe-to-spend.css">
+<script src="js/main.js" defer></script>
+<script src="js/safe-to-spend.js" defer></script>
+</head>
+<body>
+<a class="skip" href="safe-to-spend.html#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="SwahziTech, home page"><img src="img/swahzitech-name-beside-coffee.svg" alt="" width="172" height="50"></a>
+  <a class="btn top-btn" href="index.html#contact">Tell us your idea</a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html#tech">Tech</a>
+    <a href="index.html#work">Our work</a>
+    <a href="index.html#design">Design</a>
+    <a href="index.html#products">Digital products</a>
+    <a href="index.html#how">How we work</a>
+    <a class="btn" href="index.html#contact">Tell us your idea</a>
+  </nav>
+</header>
+<main id="main" class="tool">
+  <div class="wrap">
+    <div class="tool-top">
+      <div>
+      <h1>What can you safely spend?</h1>
+      <p class="lead">For people paid by the project. Type what has arrived and what it must cover. Free, no sign-up, and your numbers stay on this device.</p>
+      </div>
+      <a class="top-book" href="https://swahzitech.gumroad.com/l/money-between-paydays" target="_blank" rel="noopener">
+        <img src="img/ebook-standing.webp" width="520" height="730" alt="">
+        <span>From the book <b>The Money Between Paydays</b> <i>See the book, $7</i></span>
+      </a>
+    </div>
+    <noscript><p class="lead"><b>This tool needs JavaScript.</b> Turn it on in your browser, or do it on paper: money that has arrived, minus what you must pay before the next payment.</p></noscript>
+    <div class="tool-grid">
+      <form id="sheet" autocomplete="off" novalidate>
+        <p class="is-example" id="is-example" hidden></p>
+        <div class="money-in">
+          <label for="arrived">Money that has arrived</label>
+          <div class="big-in"><select id="currency" aria-label="Currency"></select><input id="arrived" inputmode="decimal" placeholder="0" aria-describedby="arrived-help arrived-bad"></div>
+          <p class="bad" id="arrived-bad" hidden></p>
+          <p class="fine" id="arrived-help">Only money you can use today. A promise or an unpaid invoice does not count yet.</p>
+        </div>
+        <fieldset>
+          <legend>What must it cover before the next payment?</legend>
+          <div id="rows"></div>
+          <p class="fine" id="unusual"><b>Before you trust the answer:</b> think of three ways these days could be different. A repair, a doctor, a family event, a yearly bill? Add a guess in "Something unusual".</p>
+          <button class="btn quiet" type="button" id="add">Add another</button>
+        </fieldset>
+        <div class="days">
+          <label for="days">Days until the next payment <span>if you know</span></label>
+          <input id="days" inputmode="numeric" placeholder="14" aria-describedby="days-help days-bad">
+          <p class="bad" id="days-bad" hidden></p>
+          <p class="fine" id="days-help">Not sure? Choose a later date, not an earlier one.</p>
+        </div>
+        <div class="sheet-end"><button class="btn quiet" type="button" id="example">Show me an example</button><button class="btn quiet" type="button" id="clear">Clear everything</button></div>
+      </form>
+      <section class="answer" id="answer" aria-label="Your answer" data-state="empty">
+        <p class="answer-k" id="a-title"></p>
+        <p class="answer-n" id="a-number"></p>
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <p class="answer-t" id="a-text"></p>
+        <p class="answer-t late" id="a-late" hidden></p>
+        <ul class="parts" id="parts"></ul>
+        <p class="sr" id="a-live" role="status"></p>
+      </section>
+    </div>
+    <section class="next-book">
+      <img src="img/ebook-back-front.webp" width="1000" height="720" alt="Back and front of the ebook The Money Between Paydays, by Oki" loading="lazy">
+      <div>
+        <h2>This is one step of five.</h2>
+        <p>The ebook <b>The Money Between Paydays</b> by Oki shows the whole method: slow months, late clients, and what to do when the money is not enough. 10 short chapters and 8 worksheets.</p>
+        <a class="btn big" href="https://swahzitech.gumroad.com/l/money-between-paydays" target="_blank" rel="noopener">See the book, $7</a>
+      </div>
+    </section>
+    <div class="small-print">
+      <button class="btn quiet" type="button" id="share">Share this tool</button>
+      <p class="fine">General information, not personal financial advice. The answer is only as good as the numbers you type. We do not see or save them.</p>
+    </div>
+  </div>
+  <a class="peek" id="peek" href="safe-to-spend.html#answer" hidden><span id="p-title"></span><b id="p-number"></b></a>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="img/swahzitech-name-beside-khaki.svg" alt="SwahziTech" width="206" height="60">
+    <a class="phone" href="tel:+255789428230">+255 789 428 230</a>
+    <nav aria-label="Help and legal">
+      <a href="help.html">Help</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+    </nav>
+    <p>© <span id="year">2026</span> SwahziTech</p>
+  </div>
+</footer>
+</body>
+</html>

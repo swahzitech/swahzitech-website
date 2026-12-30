@@ -155,8 +155,11 @@ h1 span:first-child { text-align: right; }
 .box { width: 100%; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 7% 88%, transparent); mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent), linear-gradient(transparent, #000 7% 88%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .book { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--coffee-2); }
 .book h3 { font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.8rem); }
-.book p { max-width: 34ch; } .book p:not(.soon) { margin-top: 10px; }
-.soon { display: inline-block; margin-top: 16px; padding: 8px 14px; background: #fff; color: var(--coffee); font: 700 1.3rem/1.1 var(--head); rotate: -2deg; }
+.book p { max-width: 34ch; margin-top: 10px; }
+.book-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.book-acts .btn { background: var(--khaki); color: var(--coffee-0); }
+.book-acts .btn.quiet { background: none; color: var(--khaki); box-shadow: inset 0 0 0 2px var(--khaki); }
+@media (hover: hover) { .book-acts .btn:hover { background: var(--khaki-3); } .book-acts .btn.quiet:hover { background: var(--coffee); } }
 .products :focus-visible { outline-color: var(--coffee-2); }
 
 /* how we work */
