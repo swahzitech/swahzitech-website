@@ -1,4 +1,10 @@
 /* SwahziTech website. Brand colours: coffee, khaki, grey. Tech = grey leads, Design = khaki leads, Digital products = coffee leads. */
+/* Barlow, free under the SIL Open Font Licence: fonts/OFL.txt */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("../fonts/barlow-condensed-700.woff2") format("woff2"); }
 :root {
   --coffee-0: #2B1A12; --coffee: #4A3023; --coffee-2: #7A5743; --coffee-3: #B59A8A; --coffee-4: #EADFD8;
   --khaki-0: #6E5F47; --khaki: #C3B091; --khaki-3: #DDD1BC; --khaki-4: #F4EFE6;
@@ -130,11 +136,29 @@ h1 span:first-child { text-align: right; }
 .switch span::before { content: ""; width: 60px; height: 34px; border-radius: 99px; border: 2px solid var(--coffee); background: radial-gradient(circle, var(--coffee) 0 10px, transparent 11px) 0 50% / 30px 30px no-repeat; transition: background .2s; }
 .switch :checked + span::before { background: radial-gradient(circle, var(--khaki) 0 10px, transparent 11px) 100% 50% / 30px 30px no-repeat var(--coffee); }
 
+/* our work */
+.work { padding-block: var(--gap); }
+.pieces { display: grid; gap: clamp(20px, 2.4vw, 40px); margin-top: clamp(32px, 4vw, 64px); }
+.piece { display: grid; grid-template-rows: auto 1fr; gap: clamp(28px, 3vw, 44px); overflow: hidden; padding: clamp(26px, 3.4vw, 56px) clamp(20px, 3.4vw, 56px) 0; border-radius: 28px; }
+.piece h3 { font-size: clamp(2.8rem, 2rem + 2.6vw, 4.6rem); }
+.piece p { max-width: 36ch; margin-top: 14px; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); line-height: 1.42; }
+.piece .btn { margin-top: 24px; }
+.piece .screen { align-self: end; justify-self: center; width: min(100%, 330px); aspect-ratio: 330 / 430; overflow: hidden; border: 9px solid var(--grey-0); border-bottom: 0; border-radius: 40px 40px 0 0; background: var(--grey-0); }
+.piece .screen img { width: 100%; height: auto; border-radius: 31px 31px 0 0; }
+.bao { background: var(--khaki); }
+.calc { background: var(--grey-1); color: #fff; } .calc .screen { border-color: var(--grey-3); background: #101623; }
+@media (min-width: 860px) { .pieces { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+@media (min-width: 1100px) { .bao { grid-template: 1fr / minmax(0, 1fr) auto; align-items: center; } .bao > div:first-child { padding-bottom: clamp(26px, 3.4vw, 56px); } .bao .screen { width: 370px; height: 100%; min-height: 600px; aspect-ratio: auto; } }
+
 /* digital products */
 .products { background: var(--coffee); color: var(--khaki-4); }
 .products h2 { color: var(--khaki); }
-.products .copy > p:last-child { max-width: 46ch; margin-top: 22px; }
-.soon { display: inline-block; margin-top: 28px; padding: 10px 18px; background: #fff; color: var(--coffee); font: 700 1.5rem/1.1 var(--head); rotate: -2deg; }
+.products .copy > p:last-child { max-width: 46ch; margin-top: 26px; }
+.book { display: grid; grid-template-columns: clamp(118px, 13vw, 190px) minmax(0, 1fr); gap: clamp(18px, 2vw, 32px); align-items: center; margin-top: 34px; }
+.book img { width: 100%; height: auto; border-radius: 4px 8px 8px 4px; box-shadow: 0 16px 34px rgb(0 0 0 / .4); }
+.book h3 { font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.8rem); }
+.book p { max-width: 34ch; } .book p:not(.soon) { margin-top: 10px; }
+.soon { display: inline-block; margin-top: 16px; padding: 8px 14px; background: #fff; color: var(--coffee); font: 700 1.3rem/1.1 var(--head); rotate: -2deg; }
 .products :focus-visible { outline-color: var(--coffee-2); }
 .sheet { border-radius: 18px; overflow: hidden; background: #fff; color: var(--coffee-0); box-shadow: 0 26px 60px rgb(0 0 0 / .35); }
 .sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -196,10 +220,10 @@ main { flex: 1 0 auto; width: 100%; }
 .doc details p { padding-bottom: 20px; }
 .doc .btn { color: var(--khaki-4); margin-top: 28px; }
 
-@media (min-width: 860px) { .scene { max-height: max(366px, calc(100svh - 226px)); overflow: hidden; } } /* on low laptop screens the picture is cut at the bottom, never the button */
+@media (min-width: 1000px) { .scene { max-height: max(366px, calc(100svh - 226px)); overflow: hidden; } } /* on low laptop screens the picture is cut at the bottom, never the button */
 
 /* phones and tablets */
-@media (max-width: 859px) {
+@media (max-width: 999px) {
   .top { gap: 8px; }
   .top-btn { display: inline-flex; margin-left: auto; padding-inline: 16px; font-size: .98rem; white-space: nowrap; }
   .top-btn { transition: opacity .2s, visibility .2s; } .js .top-btn.wait { opacity: 0; visibility: hidden; } /* waits while the big button is on the screen */

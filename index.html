@@ -10,13 +10,16 @@
 <meta property="og:title" content="SwahziTech: your idea, now real">
 <meta property="og:description" content="Apps, websites, automations and design. Try our work, then tell us your idea.">
 <meta property="og:type" content="website">
-<!-- When the website has an address, add: og:url and og:image (a full https:// link to a picture) -->
+<!-- change these three addresses when we have our own web address -->
+<meta property="og:url" content="https://swahzitech-website.swahzitech-824.workers.dev/">
+<meta property="og:image" content="https://swahzitech-website.swahzitech-824.workers.dev/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/swahzitech-bean-coffee-on-khaki.svg" type="image/svg+xml">
 <link rel="icon" href="img/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/main.js" defer></script>
 </head>
@@ -29,6 +32,7 @@
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
   <nav id="menu" aria-label="Main">
     <a href="#tech">Tech</a>
+    <a href="#work">Our work</a>
     <a href="#design">Design</a>
     <a href="#products">Digital products</a>
     <a href="#how">How we work</a>
@@ -119,6 +123,29 @@
 </section>
 
 <!-- 3. Design -->
+<section class="work" id="work">
+  <div class="wrap">
+    <h2>Made by SwahziTech.</h2>
+    <div class="pieces">
+      <article class="piece bao">
+        <div>
+          <h3>Bao</h3>
+          <p>The East African board game, now on your phone. Play the computer, or a friend beside you. New to Bao? The game teaches you.</p>
+          <a class="btn big" href="https://bao.swahzitech-824.workers.dev/">Play Bao</a>
+        </div>
+        <div class="screen"><img src="img/bao-game.webp" alt="The Bao game on a phone: a wooden board with four rows of pits and seeds" width="600" height="1154" loading="lazy"></div>
+      </article>
+      <article class="piece calc">
+        <div>
+          <h3>SwahziCalc</h3>
+          <p>A calculator that shows the answer while you type. Standard and scientific.</p>
+        </div>
+        <div class="screen"><img src="img/swahzicalc.webp" alt="SwahziCalc on a phone, showing 125 plus 75, times 4, and the answer 800" width="600" height="1200" loading="lazy"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="design" id="design">
   <div class="wrap two flip">
     <div class="poster-side"><div class="poster" data-look="rays"><div class="art" aria-hidden="true"></div><p class="poster-text" aria-live="polite"></p><img src="img/swahzitech-name-beside-khaki.svg" alt="SwahziTech" width="140" height="41"></div></div>
@@ -144,7 +171,10 @@
     <div class="copy">
       <h2>No shipping. Just download.</h2>
       <p class="lead">Ebooks, templates, Excel sheets, CAD drawings and guides that you can use the same day.</p>
-      <p class="soon">Our first products are coming soon</p>
+      <div class="book">
+        <img src="img/money-between-paydays.webp" alt="Book cover: The Money Between Paydays, a practical money guide" width="440" height="660" loading="lazy">
+        <div><h3>The Money Between Paydays</h3><p>Our first ebook. For people whose income changes every month.</p><p class="soon">Coming soon</p></div>
+      </div>
       <p>Until then, try this small sheet. It plans the budget of a website. Change any number and the total follows.</p>
     </div>
     <div class="sheet">
