@@ -3,7 +3,7 @@
 // ---- Fill these in when the owner gives them. Empty = not shown on the page. ----
 const CONTACT = {
   whatsapp: "255789428230", // numbers only, with country code. The phone number itself is written in the HTML pages
-  email: "",
+  email: "hello@swahzitech.com",
 };
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -97,8 +97,8 @@ if ($("#idea")) {
   const form = $("#idea"), out = $("#message"), done = $("#copied"), send = $("#send");
   const message = () => { const need = form.elements.need.value, about = $("#about").value.trim(); return `Hello SwahziTech, I need ${need}.${about ? ` It should: ${about}` : ""}`; };
   const links = [];
-  const link = (label, href) => { const a = document.createElement("a"); a.className = "btn big"; a.textContent = label; if (label === "Send on WhatsApp") { a.target = "_blank"; a.rel = "noopener"; } links.push([a, href]); send.prepend(a); };
-  if (CONTACT.email) link("Send by email", () => `mailto:${CONTACT.email}?subject=${encodeURIComponent("My idea")}&body=${encodeURIComponent(message())}`);
+  const link = (label, href) => { const a = document.createElement("a"); a.className = "btn big"; a.textContent = label; if (label === "Send on WhatsApp") { a.target = "_blank"; a.rel = "noopener"; } links.push([a, href]); send.prepend(a); return a; };
+  if (CONTACT.email) link("Send by email", () => `mailto:${CONTACT.email}?subject=${encodeURIComponent("My idea")}&body=${encodeURIComponent(message())}`).classList.add("quiet");
   if (CONTACT.whatsapp) link("Send on WhatsApp", () => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message())}`);
   if (links.length) $("#copy").classList.add("quiet"); // sending comes first, copying second
   const show = () => { out.textContent = message(); done.textContent = ""; links.forEach(([a, href]) => { a.href = href(); }); };

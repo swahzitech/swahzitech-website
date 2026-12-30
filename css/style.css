@@ -173,6 +173,8 @@ h1 span:first-child { text-align: right; }
 /* contact */
 .contact .two { align-items: start; }
 .call { margin-top: 26px; font-weight: 600; }
+.mail { margin-top: 8px; font-weight: 600; }
+.mail a { display: inline-block; padding: 10px 0; color: var(--coffee); text-underline-offset: .2em; }
 .call a { display: block; padding: 6px 0; color: var(--coffee); font: 700 clamp(2rem, 1.5rem + 2vw, 3.2rem)/1.1 var(--head); text-decoration-thickness: 3px; text-underline-offset: .14em; }
 .fine { max-width: 44ch; margin-top: 18px; color: var(--grey-1); }
 .fine a, .doc a { color: inherit; text-underline-offset: .18em; }
