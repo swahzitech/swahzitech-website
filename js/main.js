@@ -92,25 +92,7 @@ if ($(".poster")) {
   new ResizeObserver(draw).observe(poster); document.fonts.load('700 100px "Barlow Condensed"').then(draw, draw);
 }
 
-// 4. digital products: a sheet that calculates. The numbers are examples, not prices.
-if ($("#rows")) {
-  const items = [["Domain name", 1, 40000, "--coffee-0", "#fff"], ["Hosting, months", 12, 15000, "--grey", "#fff"], ["Design, days", 3, 90000, "--khaki", "#2B1A12"], ["Building, days", 5, 100000, "--coffee-2", "#fff"]];
-  const money = n => new Intl.NumberFormat("en").format(n), rows = $("#rows"), share = $("#share");
-  for (const [name, n, cost, c, k] of items) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<th scope="row">${name}</th><td><input type="number" inputmode="numeric" min="0" max="999" value="${n}" aria-label="${name}: how many"></td><td><input type="number" inputmode="numeric" min="0" max="99999999" step="1000" value="${cost}" aria-label="${name}: cost each"></td><td></td>`;
-    rows.append(tr); const bar = document.createElement("div"); bar.style.cssText = `--c:var(${c});--k:${k}`; share.append(bar);
-  }
-  const work = () => {
-    const totals = [...rows.children].map(tr => { const [a, b] = [...tr.querySelectorAll("input")].map(i => Math.min(+i.max, Math.max(0, +i.value || 0))); tr.lastElementChild.textContent = money(a * b); return a * b; });
-    const sum = totals.reduce((a, b) => a + b, 0); $("#sum").textContent = `TZS ${money(sum)}`;
-    totals.forEach((t, i) => { const p = sum ? Math.round(t / sum * 100) : 0, bar = share.children[i]; bar.style.setProperty("--v", p); bar.textContent = p >= 9 ? `${p}%` : ""; });
-    share.setAttribute("aria-label", "Share of the budget: " + totals.map((t, i) => `${items[i][0]} ${sum ? Math.round(t / sum * 100) : 0}%`).join(", "));
-  };
-  rows.addEventListener("input", work); work();
-}
-
-// 5. contact: writes the first message
+// 4. contact: writes the first message
 if ($("#idea")) {
   const form = $("#idea"), out = $("#message"), done = $("#copied"), send = $("#send");
   const message = () => { const need = form.elements.need.value, about = $("#about").value.trim(); return `Hello SwahziTech, I need ${need}.${about ? ` It should: ${about}` : ""}`; };
